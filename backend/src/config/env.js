@@ -12,10 +12,10 @@ const env = {
   SMTP_PASS: process.env.SMTP_PASS || '',
   MAIL_FROM: process.env.MAIL_FROM || (
     smtpUser
-      ? `Aurelian Grand <${smtpUser}>`
-      : 'Aurelian Grand <reservations@aureliangrand.com>'
+      ? `Himalayan Grand <${smtpUser}>`
+      : 'Himalayan Grand <reservations@himalayangrand.com>'
   ),
-  HOTEL_NAME: process.env.HOTEL_NAME || 'Aurelian Grand',
+  HOTEL_NAME: process.env.HOTEL_NAME || 'Himalayan Grand',
   NODE_ENV: process.env.NODE_ENV || 'development',
 };
 

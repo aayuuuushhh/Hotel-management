@@ -39,7 +39,7 @@ app.use('/api', generalRateLimit);
 app.get('/api/health', (req, res) => {
   res.json({
     success: true,
-    message: 'Aurelian Grand API is running.',
+    message: 'Himalayan Grand API is running.',
     timestamp: new Date().toISOString(),
     env: env.NODE_ENV,
   });

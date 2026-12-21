@@ -7,7 +7,7 @@ async function start() {
   await connectDB();
 
   const server = app.listen(env.PORT, () => {
-    console.log(`\n  Aurelian Grand API`);
+    console.log(`\n  Himalayan Grand API`);
     console.log(`  Running on http://localhost:${env.PORT}`);
     console.log(`  Environment: ${env.NODE_ENV}\n`);
   });

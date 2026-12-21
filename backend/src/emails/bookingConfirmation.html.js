@@ -8,6 +8,8 @@
  * @returns {{ html: string, text: string }}
  */
 function bookingConfirmationTemplate(booking, room) {
+  const HOTEL_NAME = 'Himalayan Grand';
+  const HOTEL_EMAIL = 'reservations@himalayangrand.com';
   const checkIn = new Date(booking.checkInDate);
   const checkOut = new Date(booking.checkOutDate);
 
@@ -41,7 +43,7 @@ function bookingConfirmationTemplate(booking, room) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Booking Confirmation &mdash; Aurelian Grand</title>
+  <title>Booking Confirmation &mdash; Himalayan Grand</title>
   <!--[if mso]>
   <xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml>
   <![endif]-->
@@ -51,6 +53,12 @@ function bookingConfirmationTemplate(booking, room) {
     table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
     img { -ms-interpolation-mode: bicubic; }
     * { box-sizing: border-box; }
+    @keyframes confirmPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes mountainFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes goldShimmer { 0% { opacity:.55; } 50% { opacity:1; } 100% { opacity:.55; } }
+    .confirm-seal { animation: confirmPulse 2.4s ease-in-out infinite; }
+    .mountain-mark { animation: mountainFloat 4s ease-in-out infinite; }
+    .gold-shimmer { animation: goldShimmer 3s ease-in-out infinite; }
   </style>
 </head>
 <body style="margin:0;padding:0;background-color:#0E0D0B;font-family:'Jost',Arial,sans-serif;">
@@ -61,18 +69,19 @@ function bookingConfirmationTemplate(booking, room) {
         <!-- Container -->
         <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" align="center" style="max-width:600px;background-color:#1A1815;border:1px solid rgba(200,169,106,0.25);">
 
-          <!-- Header / Monogram -->
+          <!-- Header / Himalayan Mark -->
           <tr>
-            <td style="padding:48px 48px 32px;text-align:center;border-bottom:1px solid rgba(200,169,106,0.2);">
-              <!-- SVG Monogram -->
-              <div style="display:inline-block;margin-bottom:20px;">
-                <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="32" cy="32" r="30" fill="none" stroke="#C8A96A" stroke-width="1"/>
-                  <text x="32" y="40" font-family="Cormorant Garamond, Georgia, serif" font-size="28" font-weight="300" fill="#C8A96A" text-anchor="middle" letter-spacing="2">A</text>
+            <td style="padding:36px 48px 28px;text-align:center;border-bottom:1px solid rgba(200,169,106,0.2);background-color:#1A1815;background-image:linear-gradient(135deg,rgba(200,169,106,0.08),rgba(37,59,101,0.12),transparent);">
+              <div class="mountain-mark" style="display:inline-block;margin-bottom:14px;">
+                <svg width="112" height="54" viewBox="0 0 112 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Himalayan mountains">
+                  <path d="M4 48L34 10L49 29L67 4L108 48Z" fill="none" stroke="#C8A96A" stroke-width="1.5"/>
+                  <path d="M34 10L38 23L49 29L43 18Z" fill="#C8A96A" fill-opacity=".22"/>
+                  <path d="M67 4L63 20L76 32L69 17Z" fill="#C8A96A" fill-opacity=".22"/>
+                  <path d="M16 48H96" stroke="#C8A96A" stroke-width=".8" stroke-opacity=".5"/>
                 </svg>
               </div>
-              <h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:300;color:#F6F1E7;letter-spacing:4px;text-transform:uppercase;">Aurelian Grand</h1>
-              <p style="margin:8px 0 0;font-family:'Jost',Arial,sans-serif;font-size:11px;color:#C8A96A;letter-spacing:4px;text-transform:uppercase;">Reserve &middot; Arrive &middot; Ascend</p>
+              <h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:300;color:#F6F1E7;letter-spacing:5px;text-transform:uppercase;">Himalayan Grand</h1>
+              <p style="margin:8px 0 0;font-family:'Jost',Arial,sans-serif;font-size:11px;color:#C8A96A;letter-spacing:4px;text-transform:uppercase;">Where the Himalayas meet your story</p>
             </td>
           </tr>
 
@@ -91,7 +100,7 @@ function bookingConfirmationTemplate(booking, room) {
               <p style="margin:0 0 8px;font-family:'Cormorant Garamond',Georgia,serif;font-size:13px;font-style:italic;color:#C8A96A;letter-spacing:2px;">Dear ${booking.guestName},</p>
               <h2 style="margin:0 0 16px;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:300;color:#F6F1E7;line-height:1.3;">Your reservation is confirmed.</h2>
               <p style="margin:0;font-family:'Jost',Arial,sans-serif;font-size:14px;color:#8A8374;line-height:1.8;">
-                We are delighted to welcome you to Aurelian Grand. Every detail of your stay has been arranged with the utmost care. Please find your reservation summary below, and do not hesitate to reach out should you have any special requests before your arrival.
+                We are delighted to welcome you to Himalayan Grand. Every detail of your stay has been arranged with warm Nepali hospitality and care. Please find your reservation summary below.
               </p>
             </td>
           </tr>
@@ -99,9 +108,10 @@ function bookingConfirmationTemplate(booking, room) {
           <!-- Reference Badge -->
           <tr>
             <td style="padding:0 48px 32px;">
-              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border:1px solid rgba(200,169,106,0.4);background-color:rgba(200,169,106,0.06);">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border:1px solid rgba(200,169,106,0.5);background-color:rgba(200,169,106,0.08);border-radius:2px;">
                 <tr>
-                  <td style="padding:20px 24px;text-align:center;">
+                  <td class="confirm-seal" style="padding:20px 24px;text-align:center;">
+                    <p class="gold-shimmer" style="margin:0 0 10px;color:#C8A96A;font-size:18px;">&#10022;</p>
                     <p style="margin:0 0 4px;font-family:'Jost',Arial,sans-serif;font-size:10px;color:#8A8374;letter-spacing:3px;text-transform:uppercase;">Booking Reference</p>
                     <p style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:300;color:#C8A96A;letter-spacing:6px;">${booking.reference}</p>
                   </td>
@@ -212,9 +222,9 @@ function bookingConfirmationTemplate(booking, room) {
           <!-- Hotel Details -->
           <tr>
             <td style="padding:0 48px 40px;text-align:center;">
-              <p style="margin:0 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-style:italic;color:#F6F1E7;">Aurelian Grand</p>
+              <p style="margin:0 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-style:italic;color:#F6F1E7;">Himalayan Grand</p>
               <p style="margin:0 0 2px;font-family:'Jost',Arial,sans-serif;font-size:12px;color:#8A8374;">Kathmandu, Nepal</p>
-              <p style="margin:0;font-family:'Jost',Arial,sans-serif;font-size:12px;color:#8A8374;">+977 9820064964 &nbsp;&middot;&nbsp; reservations@aureliangrand.com</p>
+              <p style="margin:0;font-family:'Jost',Arial,sans-serif;font-size:12px;color:#8A8374;">+977 9820064964 &nbsp;&middot;&nbsp; reservations@himalayangrand.com</p>
             </td>
           </tr>
 
@@ -231,7 +241,7 @@ function bookingConfirmationTemplate(booking, room) {
           <tr>
             <td style="padding:24px 48px 40px;text-align:center;border-top:1px solid rgba(200,169,106,0.1);">
               <p style="margin:0;font-family:'Jost',Arial,sans-serif;font-size:11px;color:#5A5347;letter-spacing:1px;">
-                &copy; ${new Date().getFullYear()} Aurelian Grand. All rights reserved.
+                &copy; ${new Date().getFullYear()} Himalayan Grand. All rights reserved.
               </p>
             </td>
           </tr>
@@ -245,14 +255,14 @@ function bookingConfirmationTemplate(booking, room) {
 </html>`;
 
   const text = `
-AURELIAN GRAND
+HIMALAYAN GRAND
 Booking Confirmation
 
 Dear ${booking.guestName},
 
 Your reservation is confirmed.
 
-We are delighted to welcome you to Aurelian Grand. Please find your reservation details below.
+We are delighted to welcome you to Himalayan Grand. Please find your reservation details below.
 
 BOOKING REFERENCE: ${booking.reference}
 
@@ -272,16 +282,16 @@ Your dedicated butler will greet you upon arrival. Valet parking is complimentar
 
 --- Hotel Contact ---
 
-Aurelian Grand
+Himalayan Grand
 Kathmandu, Nepal
 +977 9820064964
-reservations@aureliangrand.com
+reservations@himalayangrand.com
 
 --- Cancellation Policy ---
 
 Should you need to modify or cancel your reservation, please contact us at least 72 hours before your check-in date to avoid a cancellation fee.
 
-(c) ${new Date().getFullYear()} Aurelian Grand. All rights reserved.
+(c) ${new Date().getFullYear()} Himalayan Grand. All rights reserved.
   `.trim();
 
   return { html, text };

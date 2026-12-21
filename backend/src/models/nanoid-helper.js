@@ -12,11 +12,11 @@ function nanoid(size = 8) {
 }
 
 /**
- * Generate a booking reference in the format AG-YYYY-XXXXXXXX
+ * Generate a booking reference in the format HG-YYYY-XXXXXX
  */
 function generateBookingRef() {
   const year = new Date().getFullYear();
-  return `AG-${year}-${nanoid(6)}`;
+  return `HG-${year}-${nanoid(6)}`;
 }
 
 module.exports = { nanoid, generateBookingRef };
