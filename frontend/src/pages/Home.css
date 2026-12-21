@@ -23,14 +23,26 @@
   height: 100%;
   object-fit: cover;
   object-position: center center;
+  animation: heroReveal 1.8s var(--ease-out-expo) both, heroDrift 24s ease-in-out 1.8s infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes heroReveal {
+  from { transform: scale(1.12); filter: saturate(0.65); }
+  to { transform: scale(1); filter: saturate(1); }
+}
+
+@keyframes heroDrift {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
 }
 
 .hero__vignette {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(7, 10, 16, 0.46) 0%, rgba(7, 10, 16, 0.28) 34%, rgba(14, 13, 11, 0.12) 66%, rgba(14, 13, 11, 0.36) 100%),
-    linear-gradient(to top, rgba(14, 13, 11, 0.86) 0%, rgba(14, 13, 11, 0.42) 38%, rgba(14, 13, 11, 0.08) 78%);
+    linear-gradient(90deg, rgba(21, 17, 22, 0.7) 0%, rgba(21, 17, 22, 0.4) 42%, rgba(37, 59, 101, 0.08) 76%, rgba(21, 17, 22, 0.35) 100%),
+    linear-gradient(to top, rgba(21, 17, 22, 0.9) 0%, rgba(21, 17, 22, 0.45) 42%, rgba(21, 17, 22, 0.08) 78%);
 }
 
 .hero__content {
@@ -69,7 +81,7 @@
   letter-spacing: -0.02em;
   white-space: nowrap;
   color: #fffaf0;
-  background: linear-gradient(110deg, #fffdf8 0%, #f6eddb 54%, #dfc27f 100%);
+  background: linear-gradient(110deg, #fffdf8 0%, #f6eddb 52%, #e4b765 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -93,6 +105,7 @@
   .hero__content {
     inset-block: clamp(5rem, 10vh, 6.5rem) auto;
     align-items: flex-start;
+    justify-content: flex-start;
   }
   .hero__text { width: min(56%, 560px); margin-left: 0; }
   .hero__line { font-size: clamp(2.2rem, 4.2vw, 3rem); }
@@ -112,7 +125,7 @@
 .booking-bar {
   display: flex;
   align-items: center;
-  background: rgba(26, 24, 21, 0.92);
+  background: rgba(33, 25, 32, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: var(--border-gold-dim);
@@ -225,7 +238,12 @@
 }
 
 /* ---- Philosophy ---- */
-.philosophy { color: var(--ink); }
+.philosophy {
+  color: var(--ink);
+  background-image:
+    radial-gradient(circle at 92% 18%, rgba(179, 38, 62, 0.1), transparent 20rem),
+    linear-gradient(135deg, rgba(228, 183, 101, 0.08), transparent 45%);
+}
 
 .philosophy__inner {
   display: grid;
@@ -244,6 +262,20 @@
 .philosophy__image-wrap {
   position: relative;
   overflow: hidden;
+}
+
+.philosophy__image-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(248, 241, 229, 0.58);
+  pointer-events: none;
+  transition: inset 700ms var(--ease-out-expo), border-color 400ms ease;
+}
+
+.philosophy__image-wrap:hover::after {
+  inset: 20px;
+  border-color: var(--champagne);
 }
 
 .philosophy__image {
@@ -318,7 +350,7 @@
   overflow: hidden;
   border-top: var(--border-gold-dim);
   border-bottom: var(--border-gold-dim);
-  background: var(--charcoal);
+  background: linear-gradient(105deg, var(--nepal-blue), var(--charcoal) 52%, #341d27);
   padding: var(--space-5) 0;
 }
 
@@ -390,7 +422,7 @@
 
 /* Room Card */
 .room-card {
-  background: var(--charcoal);
+  background: linear-gradient(145deg, var(--charcoal), #261c23);
   border: var(--border-gold-dim);
   overflow: hidden;
   transition: border-color var(--duration-mid) var(--ease-out-expo);
@@ -565,6 +597,15 @@
   gap: var(--space-10);
 }
 
+.quotes__header {
+  margin-bottom: var(--space-10);
+  text-align: center;
+}
+
+.quotes__header .gallery__heading {
+  margin-top: var(--space-4);
+}
+
 @media (min-width: 768px) { .quotes__grid { grid-template-columns: repeat(3, 1fr); } }
 
 .quote-card {
@@ -663,7 +704,7 @@
 .booking-cta__overlay {
   position: absolute;
   inset: 0;
-  background: rgba(14,13,11,0.78);
+  background: linear-gradient(110deg, rgba(21, 17, 22, 0.88), rgba(37, 59, 101, 0.58));
 }
 
 .booking-cta__inner {

@@ -7,19 +7,22 @@
 
 :root {
   /* --- Palette --- */
-  --ink:          #0E0D0B;
-  --charcoal:     #1A1815;
-  --charcoal-mid: #221F1B;
-  --ivory:        #F6F1E7;
-  --sand:         #E6DCC8;
-  --sand-mid:     #CCC0A8;
-  --champagne:    #C8A96A;
-  --deep-gold:    #9C7C3C;
-  --gold-dim:     rgba(200, 169, 106, 0.18);
-  --gold-line:    rgba(200, 169, 106, 0.28);
-  --gold-glow:    rgba(200, 169, 106, 0.08);
-  --muted:        #8A8374;
-  --muted-light:  #B0A898;
+  --ink:          #151116;
+  --charcoal:     #211920;
+  --charcoal-mid: #2A2026;
+  --ivory:        #F8F1E5;
+  --sand:         #E9D8C5;
+  --sand-mid:     #CFBCA6;
+  --champagne:    #E4B765;
+  --deep-gold:    #B78335;
+  --gold-dim:     rgba(114, 89, 43, 0.18);
+  --gold-line:    rgba(228, 183, 101, 0.3);
+  --gold-glow:    rgba(228, 183, 101, 0.1);
+  --muted:        #988A8E;
+  --muted-light:  #C2B2AC;
+  --nepal-crimson: #B3263E;
+  --nepal-blue:    #253B65;
+  --prayer-saffron:#E4B765;
   --error:        #C4544A;
   --success:      #5A8A6A;
 

@@ -6,7 +6,7 @@
   z-index: var(--z-header);
   width: min(1080px, calc(100% - 2rem));
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.17);
+  border: 1px solid rgba(228, 183, 101, 0.3);
   border-radius: 999px;
   background: rgba(24, 22, 19, 0.48);
   box-shadow:
@@ -23,7 +23,7 @@
 
 .header--scrolled {
   background: rgba(20, 18, 15, 0.76);
-  border-color: rgba(200, 169, 106, 0.28);
+  border-color: rgba(179, 38, 62, 0.55);
   box-shadow:
     0 14px 40px rgba(0, 0, 0, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.16);
@@ -50,7 +50,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  color: var(--champagne);
+  color: var(--nepal-crimson);
   transition: opacity var(--duration-fast);
   flex-shrink: 0;
 }

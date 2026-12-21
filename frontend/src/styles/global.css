@@ -21,6 +21,7 @@ html {
 
 body {
   background-color: var(--ink);
+  background-image: radial-gradient(ellipse at 50% -20%, rgba(179, 38, 62, 0.12), transparent 55%);
   color: var(--ivory);
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -151,6 +152,8 @@ ul, ol { list-style: none; }
 .section--mid   { background-color: var(--charcoal); }
 .section--light { background-color: var(--ivory); color: var(--ink); }
 
+.section--light .label { color: var(--nepal-crimson); }
+
 /* ============================================================
    Dividers & Ornaments
    ============================================================ */
@@ -158,7 +161,7 @@ ul, ol { list-style: none; }
 .divider {
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+  background: linear-gradient(90deg, transparent, rgba(179, 38, 62, 0.42), var(--gold-line), transparent);
   border: none;
 }
 
