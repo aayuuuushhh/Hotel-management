@@ -53,7 +53,7 @@ function HeroSection() {
       {/* Background image with Ken Burns */}
       <div className="hero__bg" aria-hidden="true">
         <img
-          src={siteConfig.hotelExteriorImage}
+          src={siteConfig.heroImage}
           alt=""
           className="hero__bg-img"
           loading="eager"
@@ -70,11 +70,11 @@ function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           >
-            Kathmandu &nbsp;&middot;&nbsp; Est. 1892
+            Kathmandu Valley &nbsp;&middot;&nbsp; Nepal
           </motion.p>
 
           <div className="hero__headline" aria-label={siteConfig.tagline}>
-            {['An Address', 'Above the Ordinary'].map((line, i) => (
+            {['Where the Himalayas', 'Meet Your Story'].map((line, i) => (
               <div key={i} className="hero__line-wrap">
                 <motion.span
                   className="hero__line"
@@ -98,7 +98,7 @@ function HeroSection() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1.1 }}
           >
-            A sanctuary of quiet grandeur in Kathmandu, with the Himalayas on the horizon.
+            Discover Kathmandu’s living heritage, warm Nepali hospitality, and the Himalayas beyond.
           </motion.p>
 
           <motion.div
@@ -106,7 +106,7 @@ function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.3 }}
           >
-            <Link to="/rooms" className="btn btn--gold btn--lg" data-cursor="Explore">
+            <Link to="/rooms" className="btn btn--gold btn--lg hero__explore-btn" data-cursor="Explore">
               Explore Rooms
             </Link>
           </motion.div>
@@ -192,7 +192,7 @@ function PhilosophySection() {
           >
             <img
               src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=85"
-              alt="Aurelian Grand lobby"
+              alt="Himalayan Grand Hotel Kathmandu beneath the Himalayan range"
               className="philosophy__image"
               loading="lazy"
             />
@@ -205,7 +205,7 @@ function PhilosophySection() {
               animate={inView ? { opacity: 1 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              Our Story
+              A Sense of Place
             </motion.p>
             <motion.h2
               className="philosophy__heading"
@@ -213,7 +213,7 @@ function PhilosophySection() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             >
-              Restraint is the highest form of luxury.
+              A stay shaped by the spirit of Nepal.
             </motion.h2>
             <motion.p
               className="philosophy__body"
@@ -221,7 +221,7 @@ function PhilosophySection() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.45 }}
             >
-              Since 1892, Aurelian Grand has stood as Kathmandu&rsquo;s most quietly confident address. Founded by the Aurelian family of Florentine hoteliers, the property was built on a single conviction: that true luxury is experienced in what is omitted — the unnecessary, the performative, the loud.
+              Set in the heart of Kathmandu, Himalayan Grand Hotel brings together thoughtful contemporary comfort and the generous welcome Nepal is known for. The valley’s temples, courtyards, and centuries-old craft traditions are never far away.
             </motion.p>
             <motion.p
               className="philosophy__body"
@@ -229,7 +229,7 @@ function PhilosophySection() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.55 }}
             >
-              Every room is an argument for slowness. Every service, an act of attention. We employ fewer staff than comparable properties, and train them far longer. The result is a hotel where nothing is hurried, nothing is superficial, and nothing is forgotten.
+              From a quiet morning over tea to an evening discovering local flavours, every detail is an invitation to slow down and experience the city at your own pace.
             </motion.p>
             <motion.div
               initial={{ opacity: 0 }}
@@ -284,13 +284,13 @@ function NumbersSection() {
     <section className="numbers section section--mid">
       <div className="container">
         <div className="numbers__grid">
-          <StatCounter value={132} suffix="+" label="Years of Hospitality" />
+          <StatCounter value={7} suffix="" label="UNESCO Heritage Zones in the Valley" />
           <div className="numbers__divider" aria-hidden="true" />
           <StatCounter value={8}   suffix=""  label="Distinct Suites" />
           <div className="numbers__divider" aria-hidden="true" />
-          <StatCounter value={12}  suffix=""  label="Awards &amp; Distinctions" />
+          <StatCounter value={3}  suffix=""  label="Signature Experiences" />
           <div className="numbers__divider" aria-hidden="true" />
-          <StatCounter value={2}   suffix="*" label="Michelin Stars" />
+          <StatCounter value={1}   suffix="" label="Valley to Discover" />
         </div>
       </div>
     </section>
@@ -374,13 +374,13 @@ function RoomsSection({ rooms, error }) {
    ============================================================ */
 function MarqueeRibbon() {
   const items = [
-    'Forbes Five-Star',
-    'Leading Hotels of the World',
-    'Conde Nast Gold List',
-    'Michelin Two Stars',
-    'Virtuoso Preferred',
-    'Andrew Harper Award',
-    'Tatler Hotel Award',
+    'Nepali hospitality',
+    'Kathmandu Valley',
+    'Himalayan mornings',
+    'Local flavours',
+    'Living heritage',
+    'Artisan traditions',
+    'A slower kind of luxury',
   ];
 
   return (
@@ -403,17 +403,17 @@ function ExperiencesSection() {
   const experiences = [
     {
       title: 'The Lumiere Spa',
-      desc: 'A 1,200-square-metre sanctuary devoted to restoration. Himalayan botanicals, thermal rituals, and silence.',
+      desc: 'A calming retreat inspired by Himalayan botanicals, restorative rituals, and the quiet of the mountains.',
       img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=85',
     },
     {
       title: 'Racine Restaurant',
-      desc: 'Two Michelin stars. Ingredient-led haute cuisine inspired by Nepal’s seasonal harvests.',
+      desc: 'Seasonal ingredients and thoughtful technique, with flavours drawn from Nepal’s rich culinary traditions.',
       img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=85',
     },
     {
       title: 'Rooftop Infinity Pool',
-      desc: 'Heated year-round, cantilevered above Kathmandu. The valley opens toward the Himalayan horizon.',
+      desc: 'Unwind above the city as the Kathmandu Valley opens toward the Himalayan horizon.',
       img: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=85',
     },
   ];
@@ -461,22 +461,26 @@ function ExperiencesSection() {
 function QuotesSection() {
   const quotes = [
     {
-      text: 'There is no hotel in Europe that makes you feel more genuinely cared for. Aurelian Grand is the gold standard.',
-      author: 'Marguerite D., Paris',
+      text: 'The old city rewards the unhurried: carved windows, hidden courtyards, and the scent of incense at dusk.',
+      author: 'Kathmandu · Living heritage',
     },
     {
-      text: 'We have stayed at every great hotel on this continent. This is the only one we return to every year, without question.',
-      author: 'Lord & Lady Ashworth, London',
+      text: 'Look beyond the rooftops and the valley opens toward a horizon of Himalayan peaks.',
+      author: 'The valley · Mountain air',
     },
     {
-      text: 'The view from the Himalayan Panorama Suite at dawn is something I will carry with me for the rest of my life.',
-      author: 'Hiroshi N., Tokyo',
+      text: 'At the table, Nepal’s seasons bring together bright spices, mountain herbs, and recipes made for sharing.',
+      author: 'Nepali cuisine · Local seasons',
     },
   ];
 
   return (
     <section className="quotes section section--mid">
       <div className="container">
+        <AnimatedSection className="quotes__header">
+          <p className="label">Notes from Nepal</p>
+          <h2 className="gallery__heading">A place to feel, not just see.</h2>
+        </AnimatedSection>
         <div className="quotes__grid">
           {quotes.map((q, i) => (
             <AnimatedSection key={i} className="quote-card">
@@ -547,7 +551,7 @@ function BookingCTA() {
       <div className="booking-cta__overlay" aria-hidden="true" />
       <div className="container booking-cta__inner">
         <AnimatedSection>
-          <p className="label" style={{ color: 'var(--champagne)' }}>Reserve Your Stay</p>
+          <p className="label" style={{ color: 'var(--champagne)' }}>Your Kathmandu stay</p>
           <h2 className="booking-cta__heading">An experience awaits.</h2>
           <p className="booking-cta__sub">
             Begin with a date. The rest, we shall arrange.
@@ -572,7 +576,7 @@ export default function Home() {
     fetchRooms()
       .then(setRooms)
       .catch(() => setRoomsError('Room listings are unavailable. Start the backend and database, then refresh this page.'));
-    document.title = 'Aurelian Grand | An Address Above the Ordinary';
+    document.title = `${siteConfig.hotelName} | ${siteConfig.tagline}`;
   }, []);
 
   return (

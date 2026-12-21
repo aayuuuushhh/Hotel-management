@@ -1,4 +1,4 @@
-import hotelExteriorImage from '../assets/hotel-facade-night.webp';
+import heroImage from '../assets/himalayan-grand-hotel.webp';
 
 /**
  * siteConfig.js
@@ -6,17 +6,18 @@ import hotelExteriorImage from '../assets/hotel-facade-night.webp';
  * Change values here to rebrand the entire site.
  */
 const siteConfig = {
-  hotelName: 'Aurelian Grand',
-  tagline: 'An Address Above the Ordinary',
-  shortTagline: 'Reserve · Arrive · Ascend',
-  hotelExteriorImage,
+  hotelName: 'Himalayan Grand Hotel Kathmandu',
+  navbarName: 'Himalayan Grand',
+  tagline: 'A Himalayan Sanctuary in Kathmandu',
+  shortTagline: 'Rooted in Nepal · Made for discovery',
+  heroImage,
   address: 'Kathmandu, Nepal',
   phone: '+977 9820064964',
-  email: 'reservations@aureliangrand.com',
-  conciergeEmail: 'concierge@aureliangrand.com',
+  email: 'reservations@himalayangrand.com',
+  conciergeEmail: 'concierge@himalayangrand.com',
   socialHandles: {
-    instagram: '@aureliangrand',
-    twitter: '@aureliangrand',
+    instagram: '@himalayangrand',
+    twitter: '@himalayangrand',
   },
   checkInTime: '14:00',
   checkOutTime: '12:00',

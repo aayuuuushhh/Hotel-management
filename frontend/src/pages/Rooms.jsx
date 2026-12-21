@@ -29,7 +29,7 @@ export default function Rooms() {
   const [sort, setSort] = useState('price_asc');
 
   useEffect(() => {
-    document.title = 'Rooms & Suites | Aurelian Grand';
+    document.title = 'Rooms & Suites | Himalayan Grand Hotel Kathmandu';
     const params = {};
     if (category !== 'All') params.category = category;
     params.sort = sort;

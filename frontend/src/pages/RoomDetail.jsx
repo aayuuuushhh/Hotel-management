@@ -6,7 +6,7 @@ import './SitePages.css';
 
 export default function RoomDetail(){
  const{slug}=useParams(); const[room,setRoom]=useState(null); const[error,setError]=useState('');
- useEffect(()=>{document.title='Room & Suite | Aurelian Grand';fetchRoom(slug).then(r=>{setRoom(r);document.title=`${r.name} | Aurelian Grand`}).catch(e=>setError(e.response?.data?.message||'Room unavailable'))},[slug]);
+ useEffect(()=>{document.title='Room & Suite | Himalayan Grand Hotel Kathmandu';fetchRoom(slug).then(r=>{setRoom(r);document.title=`${r.name} | Himalayan Grand Hotel Kathmandu`}).catch(e=>setError(e.response?.data?.message||'Room unavailable'))},[slug]);
  if(error)return <section className="notfound"><div><p className="label">Room unavailable</p><h1>404</h1><Link className="btn btn--ghost" to="/rooms">View all rooms</Link></div></section>;
  if(!room)return <div style={{minHeight:'100vh'}} />;
  return <article className="room-detail">

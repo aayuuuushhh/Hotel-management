@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import siteConfig from '../../lib/siteConfig';
 import './Preloader.css';
 
 /**
@@ -38,29 +39,14 @@ export default function Preloader({ onComplete }) {
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
-          <circle
-            className="preloader__circle"
-            cx="45"
-            cy="45"
-            r="42"
-            stroke="#C8A96A"
-            strokeWidth="1"
-          />
-          <text
-            className="preloader__letter"
-            x="45"
-            y="58"
-            fontFamily="Cormorant Garamond, Georgia, serif"
-            fontSize="38"
-            fontWeight="300"
-            fill="#C8A96A"
-            textAnchor="middle"
-            letterSpacing="2"
-          >
-            A
-          </text>
+          <circle className="preloader__circle" cx="45" cy="45" r="42" stroke="#E4B765" strokeWidth="1" />
+          <path d="M29 22h42L52 43l19 17H29V22Z" fill="#B3263E" stroke="#253B65" strokeWidth="3" />
+          <path d="M38 29h19L43 41l14 12H38V29Z" fill="#F8F1E5" />
+          <path d="M44 31a7 7 0 0 0 8 10 9 9 0 1 1-8-10Z" fill="#253B65" />
+          <circle cx="46" cy="49" r="3" fill="#253B65" />
+          <path d="M46 47v4m-2-2h4" stroke="#F8F1E5" strokeWidth="1.2" />
         </svg>
-        <p className="preloader__name">Aurelian Grand</p>
+        <p className="preloader__name">{siteConfig.hotelName}</p>
       </div>
     </motion.div>
   );

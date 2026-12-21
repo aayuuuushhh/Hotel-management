@@ -48,20 +48,15 @@ export default function Header() {
       >
         <div className="header__inner">
           {/* Logo / Monogram */}
-          <Link to="/" className="header__logo" aria-label="Aurelian Grand — Home">
+          <Link to="/" className="header__logo" aria-label={`${siteConfig.navbarName} — Home`}>
             <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-              <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" strokeWidth="0.75"/>
-              <text
-                x="20" y="26"
-                fontFamily="Cormorant Garamond, Georgia, serif"
-                fontSize="18"
-                fontWeight="300"
-                fill="currentColor"
-                textAnchor="middle"
-                letterSpacing="1"
-              >A</text>
+              <path d="M7 5h24L20 17l11 9H7V5Z" fill="var(--nepal-crimson)" stroke="var(--nepal-blue)" strokeWidth="2"/>
+              <path d="M12 9h11l-8 7 8 7H12V9Z" fill="var(--ivory)"/>
+              <path d="M15.5 11.1a4 4 0 0 0 4.8 6.1 4.8 4.8 0 1 1-4.8-6.1Z" fill="var(--nepal-blue)"/>
+              <circle cx="17" cy="21" r="2" fill="var(--nepal-blue)"/>
+              <path d="M17 19.8v2.4m-1.2-1.2h2.4" stroke="var(--ivory)" strokeWidth=".7"/>
             </svg>
-            <span className="header__logo-name">Aurelian Grand</span>
+            <span className="header__logo-name">{siteConfig.navbarName}</span>
           </Link>
 
           {/* Desktop nav */}

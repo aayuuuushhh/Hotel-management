@@ -23,7 +23,7 @@ export default function Booking(){
  const{slug}=useParams();const navigate=useNavigate();
  const[room,setRoom]=useState(null);const[step,setStep]=useState(1);const[month,setMonth]=useState(startOfMonth(new Date()));const[start,setStart]=useState(null);const[end,setEnd]=useState(null);const[hover,setHover]=useState(null);const[blocked,setBlocked]=useState([]);
  const[adults,setAdults]=useState(2);const[children,setChildren]=useState(0);const[details,setDetails]=useState({guestName:'',email:'',phone:'',specialRequests:''});const[errors,setErrors]=useState({});const[submitError,setSubmitError]=useState('');const[loading,setLoading]=useState(false);
- useEffect(()=>{fetchRoom(slug).then(r=>{setRoom(r);document.title=`Reserve ${r.name} | Aurelian Grand`;fetchAvailability(r._id).then(d=>setBlocked(d.bookedRanges||[])).catch(()=>{})}).catch(()=>navigate('/rooms'))},[slug,navigate]);
+ useEffect(()=>{fetchRoom(slug).then(r=>{setRoom(r);document.title=`Reserve ${r.name} | Himalayan Grand Hotel Kathmandu`;fetchAvailability(r._id).then(d=>setBlocked(d.bookedRanges||[])).catch(()=>{})}).catch(()=>navigate('/rooms'))},[slug,navigate]);
  const nights=start&&end?Math.round((end-start)/86400000):0;const total=nights*(room?.pricePerNight||0);
  const selectDay=(d,preview=false)=>{if(preview){if(start&&!end)setHover(d);return}setHover(null);if(!start||end){setStart(d);setEnd(null)}else if(d<=start){setStart(d)}else{setEnd(d)}};
  const canNext=()=>start&&end&&nights>=1&&nights<=30&&adults+children<=room?.maxGuests;
